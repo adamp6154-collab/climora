@@ -282,3 +282,213 @@ h2 {
         font-size: 21px;
     }
 }
+
+/* PRÉVISIONS MÉTÉOROLOGIQUES */
+
+#page-content > h3 {
+    font-size: 20px;
+    color: var(--primary);
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.weather-card p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* PRÉVISIONS HORAIRES HORIZONTALES */
+
+#page-content > h3:first-of-type + .weather-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 180px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--accent) var(--background);
+    scrollbar-width: thin;
+}
+
+#page-content > h3:first-of-type + .weather-grid .weather-card {
+    scroll-snap-align: start;
+    text-align: center;
+}
+
+#page-content > h3:first-of-type + .weather-grid .weather-card h3 {
+    min-height: 44px;
+}
+
+/* PRÉVISIONS SUR 7 JOURS */
+
+#page-content > h3:nth-of-type(2) + .weather-grid {
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+}
+
+.weather-card h3 {
+    text-transform: capitalize;
+}
+
+/* BARRE DE DÉFILEMENT */
+
+.weather-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.weather-grid::-webkit-scrollbar-track {
+    background: var(--background);
+    border-radius: 8px;
+}
+
+.weather-grid::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 8px;
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 600px) {
+    #page-content > h3:first-of-type + .weather-grid {
+        grid-auto-columns: 145px;
+    }
+
+    #page-content > h3:nth-of-type(2) + .weather-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* PARAMETRES ET MODE SOMBRE CLIMORA */
+
+.settings-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.settings-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+}
+
+.settings-grid p {
+    margin-top: 10px;
+}
+
+html[data-theme="dark"] {
+    --primary: #203b32;
+    --accent: #527d6c;
+    --background: #101914;
+    --surface: #1b2922;
+    --text: #e8f1ec;
+    --muted: #a9bcb0;
+    --border: #35483d;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .weather-card,
+html[data-theme="dark"] .city-result,
+html[data-theme="dark"] #city-search {
+    background: #22352b;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .city-result:hover {
+    background: #314b3e;
+}
+
+html[data-theme="dark"] .weather-temperature,
+html[data-theme="dark"] .weather-card strong,
+html[data-theme="dark"] #page-content > h3 {
+    color: var(--text);
+}
+
+html[data-theme="dark"] #page-content button,
+html[data-theme="dark"] #page-content select {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] #page-content a {
+    color: #a5d6bd;
+}
+
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip {
+    background: var(--surface);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .air-index-legend span {
+    background: #22352b !important;
+    color: var(--text);
+}
+
+html[data-theme="dark"] canvas {
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+
+
+/* MODULE PWA CLIMORA */
+
+[hidden] {
+    display: none !important;
+}
+
+.pwa-install {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #e5ad68;
+    color: #25282d;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.connection-banner {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #f4dfba;
+    color: #624420;
+    font-weight: 600;
+}
+
+
+/* DEBUT IDENTITE VISUELLE CLIMORA */
+
+:root {
+    --primary: #25282d;
+    --accent: #885b2d;
+    --background: #f6f5f2;
+    --surface: #ffffff;
+    --text: #292b2e;
+    --muted: #747880;
+    --border: #deddd9;
+}
+
+body { background:var(--background); color:var(--text); }
+header,.brand,.navigation { background:#25282d !important; color:white; }
+.brand h1 { font-weight:800; letter-spacing:3px; }
+.brand p { color:#dedede; }
+.navigation button { color:#dedede; }
+.navigation button.active { background:#383c43; color:#e5ad68; border-bottom:3px solid #e5ad68; }
+#search-form button[type="submit"] { background:#e5ad68; color:#25282d; }
+#geolocation { background:#25282d; color:white; }
+#page-content,.weather-card { background:var(--surface); border-color:var(--border); border-radius:14px; }
+.weather-temperature { font-size:56px; font-weight:750; }
+#city-search { background:var(--surface); color:var(--text); border-color:var(--border); }
+[hidden] { display:none !important; }
+
+/* FIN IDENTITE VISUELLE CLIMORA */
+
