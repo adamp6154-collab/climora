@@ -142,9 +142,6 @@ class ClimoraHandler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             file = ROOT / "index.html"
 
-        elif path in ("/manifest.webmanifest", "/sw.js"):
-            file = ROOT / path.lstrip("/")
-
         elif path.startswith("/assets/"):
 
             file = (ROOT / path.lstrip("/")).resolve()
@@ -173,8 +170,6 @@ class ClimoraHandler(BaseHTTPRequestHandler):
             return
 
         content_type = mimetypes.guess_type(file.name)[0]
-        if file.suffix == ".webmanifest":
-            content_type = "application/manifest+json"
 
         self.send_content(
             200,
