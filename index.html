@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CLIMORA - Votre météo en temps réel.">
+    <meta name="theme-color" content="#263b35">
+
+    <title>CLIMORA — Votre météo</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <h1>CLIMORA</h1>
+            <p>Votre météo, simplement.</p>
+        </div>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <button data-page="accueil" class="active">Accueil</button>
+            <button data-page="previsions">Prévisions</button>
+            <button data-page="carte">Carte de France</button>
+            <button data-page="radar">Radar</button>
+            <button data-page="vigilance">Vigilance</button>
+            <button data-page="air">Qualité de l'air</button>
+            <button data-page="favoris">Favoris</button>
+            <button data-page="parametres">Paramètres</button>
+            <button data-page="apropos">À propos</button>
+        </nav>
+    </header>
+
+    <main id="application">
+
+        <section class="search-section">
+            <form id="search-form">
+                <label for="city-search">Choisir une commune</label>
+
+                <input
+                    type="search"
+                    id="city-search"
+                    placeholder="Ville ou code postal"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Rechercher</button>
+                <button type="button" id="geolocation">
+                    Me localiser
+                </button>
+            </form>
+
+            <div id="search-results" aria-live="polite"></div>
+        </section>
+
+        <section id="page-content" aria-live="polite">
+            <h2>Météo actuelle</h2>
+            <p>Sélectionnez une commune.</p>
+        </section>
+
+    </main>
+
+</body>
+</html>
