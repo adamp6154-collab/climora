@@ -492,3 +492,202 @@ header,.brand,.navigation { background:#25282d !important; color:white; }
 
 /* FIN IDENTITE VISUELLE CLIMORA */
 
+/* DEBUT ACCUEIL CLIMORA */
+
+#climora-home {
+    display:grid;
+    gap:14px;
+    margin-bottom:16px;
+    min-width:0;
+    grid-column:1/-1;
+}
+
+#climora-home[hidden],
+#page-content.climora-home-empty {
+    display:none!important;
+}
+
+.home-hero {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:28px;
+    align-items:center;
+    padding:clamp(22px,4vw,36px);
+    background:#292d33;
+    color:#f6f5f2;
+    border:1px solid #444850;
+    border-radius:16px;
+}
+
+.home-hero h2 {
+    font-size:clamp(25px,4vw,37px);
+    line-height:1.15;
+    letter-spacing:-.7px;
+    margin:6px 0 12px;
+    color:#fff;
+}
+
+.home-hero p {
+    color:#d5d6d8;
+    line-height:1.5;
+    margin:0 0 18px;
+    font-size:15px;
+}
+
+.home-hero .home-date {
+    font-size:13px;
+    font-weight:650;
+    color:#e5ad68;
+    margin:0;
+    text-transform:capitalize;
+}
+
+.home-hero img {
+    width:clamp(100px,13vw,144px);
+    height:auto;
+    border-radius:21px;
+}
+
+.home-cta {
+    display:inline-flex!important;
+    align-items:center;
+    gap:15px;
+    padding:12px 17px;
+    border-radius:9px!important;
+    border:1px solid #a68a67;
+    background:#343941!important;
+    color:#fff!important;
+    font-weight:650;
+    cursor:pointer;
+    width:auto!important;
+}
+
+.home-cta:hover {
+    background:#454b52!important;
+}
+
+.home-shortcuts {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+
+.home-shortcuts button {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:7px;
+    text-align:left;
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    cursor:pointer;
+    min-width:0;
+}
+
+.home-shortcuts button:hover {
+    border-color:#b99060;
+}
+
+.home-shortcuts strong {
+    font-size:15px;
+    color:var(--text);
+}
+
+.home-shortcuts small {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.4;
+}
+
+.home-symbol {
+    font-size:23px;
+    line-height:1.2;
+}
+
+/* NAVIGATION ET BOUTONS */
+
+.navigation {
+    gap:6px;
+    padding:8px 12px;
+    overflow-x:auto;
+}
+
+.navigation button {
+    border:1px solid transparent!important;
+    border-radius:9px!important;
+    padding:10px 15px;
+    background:transparent;
+    color:#e0e0e0;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.navigation button:hover {
+    background:#353940;
+}
+
+.navigation button.active {
+    background:#3a3e45!important;
+    color:#f1d0a6!important;
+    border-color:#75634f!important;
+}
+
+#search-form button[type="submit"],
+.pwa-install {
+    background:#343941!important;
+    color:#f7f6f4!important;
+    border:1px solid #565c64!important;
+    border-radius:9px!important;
+    font-weight:650;
+}
+
+#search-form button[type="submit"]:hover,
+.pwa-install:hover {
+    background:#454b52!important;
+}
+
+#geolocation {
+    background:var(--surface)!important;
+    color:var(--text)!important;
+    border:1px solid var(--border)!important;
+    border-radius:9px!important;
+}
+
+#page-content button:not(.leaflet-marker-icon) {
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    min-height:36px;
+    font-weight:600;
+}
+
+#page-content button:not(.leaflet-marker-icon):hover:not(:disabled),
+#geolocation:hover {
+    border-color:#b99060!important;
+}
+
+button:focus-visible {
+    outline:2px solid #e5ad68;
+    outline-offset:3px;
+}
+
+@media(max-width:720px) {
+    .home-shortcuts {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .home-hero {gap:14px;}
+    .home-hero img {width:93px;}
+}
+
+@media(max-width:420px) {
+    .home-hero {grid-template-columns:1fr;}
+    .home-hero img {display:none;}
+    .home-shortcuts button {padding:12px;}
+    .home-shortcuts strong {font-size:13px;}
+}
+
+/* FIN ACCUEIL CLIMORA */

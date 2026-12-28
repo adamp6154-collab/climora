@@ -1,11 +1,11 @@
 
-const CACHE = "climora-shell-rc1";
+const CACHE = "climora-shell-home-v1";
 
 const SHELL = [
     "/",
     "/index.html",
     "/assets/css/style.css",
-    "/assets/js/app.js",
+    "/assets/js/app.js", "/assets/js/home.js",
     "/assets/js/pwa.js",
     "/manifest.webmanifest",
     "/assets/icons/icon-180.png",
